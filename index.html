@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A Sociedade dos Poetas Mortos — Apresentação Cinematográfica</title>
+<style>
+/* ============================================================
+   UNIVERSAL ADAPTIVE LAYOUT — FLUID TOKENS
+   Deck cinematográfico 16:9 · escala fluida via container queries
+   ============================================================ */
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cinzel-8vIJ7ww63mVu7gt79mT7.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cinzel-8vIJ7ww63mVu7gt7-GT7LEc.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/cormorant-co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtFmSq17w.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtGmSq17w.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtHmSq17w.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/cormorant-co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-co3bmX5slCNuHLi8bLeY9MK7whWMhyjYpntKgS4.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-co3bmX5slCNuHLi8bLeY9MK7whWMhyjYrXtKgS4.woff2) format('woff2')}
+
+:root{
+  /* paleta cinematográfica */
+  --ink:#0a0c08;
+  --deep:#101408;
+  --green:#1c2416;
+  --green-2:#2c3a22;
+  --bege:#e9dcc2;
+  --bege-dim:#c9bb9d;
+  --gold:#c9a24b;
+  --gold-hi:#ecd494;
+  --gold-deep:#8c6c2f;
+  --paper:#e7d8ba;
+  --serif:'Cormorant Garamond', 'Georgia', serif;
+  --display:'Cinzel', 'Times New Roman', serif;
+  --radius:clamp(6px, .8cqw, 14px);
+  --gutter:clamp(16px, 4cqw, 72px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#000;scrollbar-gutter:stable}
+body{
+  background:#000;color:var(--bege);
+  font-family:var(--serif);
+  min-height:100dvh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+
+/* ===== palco 16:9 fluido ===== */
+.deck{
+  position:relative;width:100%;min-height:100dvh;
+  display:grid;place-items:center;
+  background:#000;
+}
+.stage{
+  position:relative;
+  width:min(100vw, 177.78dvh);
+  aspect-ratio:16/9;
+  container-type:size;
+  overflow:hidden;
+  background:var(--ink);
+  isolation:isolate;
+}
+
+/* ===== slides ===== */
+.slide{
+  position:absolute;inset:0;
+  opacity:0;visibility:hidden;
+  transform:scale(1.045);
+  transition:opacity .9s cubic-bezier(.4,0,.2,1), transform 1.4s cubic-bezier(.22,1,.36,1), visibility 0s linear .9s;
+  overflow:hidden;
+}
+.slide.is-active{opacity:1;visibility:visible;transform:scale(1);transition-delay:0s,0s,0s;z-index:2}
+.slide.is-leaving{opacity:0;visibility:visible;transform:scale(1.06);z-index:1;transition-delay:0s,0s,0s}
+
+/* ===== camadas de atmosfera ===== */
+.grain{
+  position:absolute;inset:-60px;z-index:6;pointer-events:none;
+  background:url(assets/tex/grain.png) repeat;
+  mix-blend-mode:overlay;opacity:.55;
+  animation:grain-shift 1.1s steps(3) infinite;
+}
+@keyframes grain-shift{
+  0%{transform:translate(0,0)}33%{transform:translate(-28px,16px)}66%{transform:translate(18px,-24px)}100%{transform:translate(0,0)}
+}
+.vignette{
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 42%, transparent 42%, rgba(4,6,3,.42) 78%, rgba(3,4,2,.78) 100%),
+    linear-gradient(to bottom, rgba(4,6,3,.35), transparent 18%, transparent 78%, rgba(4,6,3,.5));
+}
+.dust{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.85}
+.edge-gold{
+  position:absolute;inset:0;z-index:7;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(201,162,75,.16), inset 0 0 120px rgba(201,162,75,.05);
+}
+
+/* barras letterbox animadas (abertura) */
+.letter\boxed{position:absolute;left:0;right:0;height:8.5cqh;background:#020302;z-index:8;pointer-events:none;transform:scaleY(1);transform-origin:top}
+.letterbox.top{top:0}
+.letterbox.bot{bottom:0;transform-origin:bottom}
+.slide.is-active .letter\boxed{animation:lb-open 1.6s cubic-bezier(.65,0,.35,1) .15s both}
+.slide.is-active .letterbox.bot{animation-name:lb-open-b}
+@keyframes lb-open{from{transform:scaleY(1)}to{transform:scaleY(.22)}}
+@keyframes lb-open-b{from{transform:scaleY(1)}to{transform:scaleY(.22)}}
+
+/* ===== revelação progressiva ===== */
+[data-reveal]{opacity:0;transform:translateY(2.6cqh) scale(.985);filter:blur(6px)}
+.is-active [data-reveal]{
+  animation:reveal 1.15s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(var(--d, 0) * 1s + .35s);
+}
+@keyframes reveal{to{opacity:1;transform:none;filter:blur(0)}}
+[data-reveal="fade"]{transform:none;filter:blur(3px)}
+[data-reveal="left"]{transform:translateX(-3cqw)}
+[data-reveal="right"]{transform:translateX(3cqw)}
+[data-reveal="zoom"]{transform:scale(1.1);filter:blur(8px)}
+[data-reveal="rise"]{transform:translateY(5cqh)}
+
+/* ===== paralaxe (movimento de mouse) ===== */
+.px{transition:transform .9s cubic-bezier(.22,1,.36,1);will-change:transform}
+.is-active .px{transform:translate3d(calc(var(--mx,0) * var(--p,1) * 1.4cqw), calc(var(--my,0) * var(--p,1) * 1cqh), 0)}
+
+/* ===== tipografia ===== */
+.kicker{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(11px, 1.15cqw, 22px);
+  letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold);
+  display:flex;align-items:center;gap:1.2cqw;
+}
+.kicker::before{content:"";width:3.6cqw;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.kicker .num{font-size:clamp(12px,1.35cqw,26px);letter-spacing:.2em;color:var(--gold-hi)}
+h1.deck-title{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(28px, 5.6cqw, 118px);
+  line-height:1.04;letter-spacing:.045em;text-transform:uppercase;
+  color:var(--bege);
+  text-shadow:0 2px 60px rgba(0,0,0,.65);
+}
+h2.slide-title{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(22px, 3.9cqw, 84px);
+  line-height:1.08;letter-spacing:.05em;text-transform:uppercase;color:var(--bege);
+  text-wrap:balance;
+}
+.gold-text{
+  background:linear-gradient(100deg,#a87f35 0%, var(--gold) 28%, var(--gold-hi) 48%, #fff3d2 52%, var(--gold-hi) 56%, var(--gold) 72%, #a87f35 100%);
+  background-size:230% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sweep 9s linear infinite;
+}
+@keyframes sweep{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.lede{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(15px, 1.85cqw, 38px);
+  line-height:1.5;color:var(--bege-dim);text-wrap:pretty;
+}
+.body-text{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(13px, 1.5cqw, 31px);
+  line-height:1.62;color:#ddd0b4;text-wrap:pretty;
+}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),rgba(201,162,75,0));width:100%}
+
+/* ===== fotografia com borda de papel ===== */
+.photo{
+  position:relative;overflow:hidden;border-radius:2px;
+  box-shadow:0 3cqh 6cqh rgba(0,0,0,.55), 0 0 0 1px rgba(233,220,194,.1);
+  background:#111;
+}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s cubic-bezier(.2,.6,.2,1)}
+.is-active .photo img{transform:scale(1.09)}
+.photo .ph-grad{position:absolute;inset:0;background:linear-gradient(190deg, rgba(28,36,22,.06), rgba(10,12,8,.22));pointer-events:none}
+.photo .ph-cap{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:.9cqh 1.2cqw;
+  font-family:var(--display);font-size:clamp(12px,.72cqw,15px);
+  letter-spacing:.28em;text-transform:uppercase;color:var(--gold-hi);
+  background:linear-gradient(to top, rgba(6,8,4,.82), transparent);
+}
+
+/* marca de fita adesiva (fotografia antiga) */
+.tape{
+  position:absolute;width:8cqw;height:2.6cqh;
+  background:rgba(226,208,168,.24);
+  border-left:1px dashed rgba(226,208,168,.3);border-right:1px dashed rgba(226,208,168,.3);
+  backdrop-filter:blur(1px);z-index:3;
+}
+
+/* ============================================================
+   SLIDE 1 — ABERTURA
+   ============================================================ */
+.s1 .bg{position:absolute;inset:0}
+.s1 .bg img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.s1 .bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top, rgba(6,8,4,.92) 4%, rgba(6,8,4,.28) 38%, rgba(6,8,4,.12) 60%, rgba(6,8,4,.55) 100%),
+    radial-gradient(90% 70% at 50% 108%, rgba(201,162,75,.14), transparent 60%);
+}
+.is-active .s1-ken{animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.2%, -2%)}}
+.s1-inner{
+  position:absolute;inset:0;z-index:3;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
+  text-align:center;
+  padding:0 var(--gutter) 11cqh;
+}
+.s1-sub{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(14px, 1.9cqw, 40px);color:var(--bege-dim);
+  letter-spacing:.06em;
+}
+.s1-meta{
+  display:flex;gap:2.2cqw;align-items:center;justify-content:center;flex-wrap:wrap;
+  font-family:var(--display);font-size:clamp(12px, 1cqw, 20px);
+  letter-spacing:.46em;text-transform:uppercase;color:rgba(201,162,75,.85);
+}
+.s1-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.s1 .title-frame{position:relative;display:inline-block;padding:0 2cqw}
+.s1 .title-frame::before,.s1 .title-frame::after{
+  content:"";position:absolute;top:-2.4cqh;width:9cqw;height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold));
+}
+.s1 .title-frame::before{left:-4cqw}
+.s1 .title-frame::after{right:-4cqw;background:linear-gradient(90deg, var(--gold), transparent)}
+.title-words{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.45em}
+.title-words .w{display:inline-block;overflow:hidden;padding-bottom:.08em}
+.title-words .w > span{display:inline-block;transform:translateY(112%)}
+.is-active .title-words .w > span{animation:word-up 1.35s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(var(--wd) * 1s + .55s)}
+@keyframes word-up{to{transform:translateY(0)}}
+
+/* ============================================================
+   SLIDE 2 — CONTEXTUALIZAÇÃO (páginas de livro antigo)
+   ============================================================ */
+.s2{background:linear-gradient(115deg, var(--deep) 0%, var(--green) 58%, #171d10 100%)}
+.s2 .paper-col{
+  position:absolute;top:0;bottom:0;left:0;width:46%;
+  background:url(assets/tex/paper.jpg) center/cover;
+  clip-path:polygon(0 0, 100% 0, 93% 100%, 0 100%);
+}
+.s2 .paper-col::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg, rgba(231,216,186,.94), rgba(212,193,158,.86))}
+.s2 .paper-fibers{
+  position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;
+  background:url(assets/tex/dust.png) center/cover;
+}
+.s2-content{
+  position:absolute;inset:0;z-index:3;
+  display:grid;grid-template-columns:38% 62%;
+}
+.s2-text{
+  grid-column:1;align-self:center;
+  padding:5cqh 3cqw 5cqh var(--gutter);
+  display:flex;flex-direction:column;gap:2.4cqh;
+}
+.s2-text .kicker{color:#6d5626}
+.s2-text .kicker .num{color:#7a5e28}
+.s2-text .kicker::before{background:linear-gradient(90deg,#6d5626,transparent)}
+.s2-year{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(38px,6.4cqw,130px);line-height:.95;
+  color:#37301c;letter-spacing:.02em;
+}
+.s2-year small{display:block;font-size:.24em;letter-spacing:.5em;color:#7a6535;margin-top:1cqh}
+.s2-points{display:flex;flex-direction:column;gap:2cqh;counter-reset:pt}
+.s2-pt{
+  position:relative;padding-left:3.4cqw;
+  font-family:var(--serif);font-size:clamp(12px,1.32cqw,27px);
+  line-height:1.5;color:#43391f;text-wrap:pretty;
+  opacity:0;transform:translateY(1.8cqh) rotate(-.4deg);
+}
+.is-active .s2-pt{animation:reveal 1.1s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d)*1s + .5s)}
+.s2-pt::before{
+  counter-increment:pt;content:counter(pt, upper-roman);
+  position:absolute;left:0;top:.15em;
+  font-family:var(--display);font-size:.85em;color:#8c6c2f;letter-spacing:.08em;
+}
+.s2-pt strong{font-weight:600;color:#2c2410}
+.s2-collage{
+  grid-column:2;position:relative;
+  perspective:1300px;
+}
+.s2-collage .photo{position:absolute;transform-style:preserve-3d}
+.is-active .s2-collage .photo{animation:card-settle 1.5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d)*1s + .45s)}
+@keyframes card-settle{
+  from{opacity:0;transform:translateY(7cqh) rotate(var(--rot,0deg)) scale(.94)}
+  to{opacity:1;transform:translateY(0) rotate(var(--rot,0deg)) scale(1)}
+}
+.s2-note{
+  position:absolute;right:var(--gutter);bottom:5cqh;z-index:4;
+  font-family:var(--display);font-size:clamp(12px,.82cqw,17px);
+  letter-spacing:.32em;text-transform:uppercase;color:rgba(201,162,75,.8);
+  writing-mode:vertical-rl;
+}
+
+/* ============================================================
+   SLIDE 3 — CARPE DIEM
+   ============================================================ */
+.s3{background:radial-gradient(105% 120% at 82% 30%, var(--green) 0%, var(--deep) 55%, var(--ink) 100%)}
+.s3-grid{
+  position:absolute;inset:0;z-index:3;
+  display:grid;grid-template-columns:52% 48%;
+  padding:6cqh 0 5cqh 0;
+}
+.s3-photos{
+  position:relative;perspective:1500px;margin-left:var(--gutter);
+}
+.s3-photos .photo{position:absolute}
+.s3-main{width:66%;height:88%;top:2cqh;left:4cqw;transform:rotate(-1.6deg);z-index:2}
+.s3-side{width:42%;height:52%;bottom:0;right:-2cqw;transform:rotate(2deg);z-index:3}
+.s3-lay1{position:absolute;inset:0;background:url(assets/img/s3-folhas.jpg) center/cover;opacity:.14;filter:blur(2px)}
+.s3-copy{
+  grid-column:2;align-self:center;
+  padding:5cqh var(--gutter) 5cqh 4cqw;
+  display:flex;flex-direction:column;gap:2.8cqh;
+}
+.carpe-big{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(30px,5.2cqw,112px);line-height:1;
+  letter-spacing:.06em;text-transform:uppercase;
+  text-shadow:0 3cqh 6cqh rgba(0,0,0,.5);
+}
+.carpe-sub{
+  font-family:var(--serif);font-style:italic;font-size:clamp(13px,1.55cqw,32px);
+  color:var(--bege-dim);letter-spacing:.14em;
+}
+.carpe-quote{
+  position:relative;padding:2cqh 0 2cqh 2.4cqw;
+  border-left:2px solid var(--gold);
+}
+.carpe-quote .q{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(15px,1.8cqw,38px);line-height:1.45;color:var(--gold-hi);
+}
+.carpe-quote .by{
+  display:block;margin-top:1cqh;
+  font-family:var(--display);font-size:clamp(12px,.85cqw,18px);
+  letter-spacing:.36em;text-transform:uppercase;color:rgba(201,162,75,.75);
+}
+.s3-latin{
+  position:absolute;z-index:4;left:52%;top:8cqh;
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(11px,1.15cqw,24px);letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(201,162,75,.5);
+}
+
+/* ============================================================
+   SLIDE 4 — RASGANDO AS PÁGINAS (3D pages)
+   ============================================================ */
+.s4{background:linear-gradient(160deg, var(--ink) 0%, var(--green) 70%, var(--deep) 100%)}
+.s4-scene{
+  position:absolute;inset:0;z-index:2;
+}
+.s4-scene .reveal-shot{
+  position:absolute;right:0;top:0;bottom:0;width:52%;
+  overflow:hidden;
+}
+.s4-scene .reveal-shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+.s4-scene .reveal-shot::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg, var(--ink) 0%, rgba(10,12,8,.35) 30%, rgba(10,12,8,.1) 100%);
+}
+.s4-book{
+  position:absolute;left:26cqw;top:7cqh;width:23cqw;height:33cqh;
+  perspective:1200px;z-index:4;
+}
+.s4-book .book-cover{
+  position:absolute;inset:0;
+  background:linear-gradient(145deg,#24301c,#151c0e);
+  border:1px solid rgba(201,162,75,.35);border-radius:2px;
+  box-shadow:0 5cqh 8cqh rgba(0,0,0,.6), inset 0 0 60px rgba(201,162,75,.08);
+}
+.s4-book .book-cover::after{
+  content:"UNDERSTANDING POETRY";
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--display);font-size:clamp(12px,1cqw,20px);
+  letter-spacing:.42em;color:rgba(201,162,75,.55);text-align:center;padding:0 3cqw;
+}
+.fly-page{
+  position:absolute;left:8%;top:14%;width:18cqw;height:25cqh;
+  background:linear-gradient(120deg,#efe3c6,#d9c9a3 60%,#cbb88e);
+  border-radius:2px;
+  box-shadow:0 2cqh 4cqh rgba(0,0,0,.45);
+  opacity:0;
+  background-image:url(assets/tex/paper.jpg);
+  background-size:cover;background-blend-mode:multiply;
+}
+.fly-page::after{
+  content:"";position:absolute;inset:12% 14%;
+  background:repeating-linear-gradient(to bottom, rgba(60,48,26,.32) 0 1px, transparent 1px 8%);
+  opacity:.55;
+}
+.is-active .fly-page{animation:page-fly 2.6s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--d)*1s + .7s)}
+@keyframes page-fly{
+  0%{opacity:0;transform:translate3d(0,0,0) rotateZ(0) rotateY(0)}
+  12%{opacity:1}
+  55%{opacity:1}
+  100%{opacity:0;transform:translate3d(var(--tx,30cqw),var(--ty,-24cqh),var(--tz,180px)) rotateZ(var(--rz,28deg)) rotateY(var(--ry,58deg)) scale(.86)}
+}
+.s4-graph{
+  position:absolute;left:var(--gutter);top:5cqh;width:16cqw;z-index:5;
+}
+.s4-graph svg{width:100%;height:auto;overflow:visible}
+.is-active .s4-graph .axis{animation:axis-draw 1.6s ease both .9s}
+@keyframes axis-draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+.is-active .s4-graph .curve{animation:axis-draw 2.1s ease both 1.5s}
+.s4-copy{
+  position:absolute;left:var(--gutter);bottom:6cqh;width:41%;z-index:6;
+  display:flex;flex-direction:column;gap:2.2cqh;
+}
+.s4-strike{
+  position:relative;display:inline-block;
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(13px,1.5cqw,30px);color:var(--bege-dim);
+}
+.s4-strike::after{
+  content:"";position:absolute;left:-2%;right:-2%;top:52%;height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent);
+  transform:scaleX(0);transform-origin:left;
+}
+.is-active .s4-strike::after{animation:strike 1s cubic-bezier(.65,0,.35,1) both 2.2s}
+@keyframes strike{to{transform:scaleX(1)}}
+.s4-kinetic{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(13px,1.55cqw,32px);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold-hi);line-height:1.4;
+}
+.s4-kinetic .line{display:block;overflow:hidden}
+.s4-kinetic .line > span{display:inline-block;transform:translateY(110%)}
+.is-active .s4-kinetic .line > span{animation:word-up 1.1s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(var(--d)*1s + 1.1s)}
+
+/* ============================================================
+   SLIDE 5 — SOBRE AS CARTEIRAS
+   ============================================================ */
+.s5{background:#070805}
+.s5 .bg{position:absolute;inset:0;overflow:hidden}
+.s5 .bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.92}
+.is-active .s5-ken{animation:kenburns 26s ease-in-out infinite alternate}
+.s5 .bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(70% 60% at 50% 34%, rgba(212,168,88,.14), transparent 65%),
+    linear-gradient(to top, rgba(5,6,4,.95) 8%, rgba(5,6,4,.35) 45%, rgba(5,6,4,.45) 100%);
+}
+.s5-glow{
+  position:absolute;z-index:2;left:50%;top:30%;width:56cqw;height:56cqw;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(226,186,104,.16), transparent 62%);
+  mix-blend-mode:screen;pointer-events:none;
+  animation:pulse-glow 7s ease-in-out infinite;
+}
+@keyframes pulse-glow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+.s5-inner{
+  position:absolute;inset:0;z-index:4;
+  display:grid;grid-template-rows:1fr auto;
+  padding:7cqh var(--gutter) 6cqh;
+}
+.s5-copy{
+  align-self:end;max-width:52%;
+  display:flex;flex-direction:column;gap:2.2cqh;
+}
+.s5-strip{
+  display:flex;gap:1.6cqw;align-items:flex-end;justify-content:flex-end;
+}
+.s5-strip .photo{width:12.5cqw;aspect-ratio:16/10}
+.s5-strip .photo:nth-child(2){width:14.5cqw}
+.is-active .s5-strip .photo{animation:card-settle 1.3s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d)*1s + .6s)}
+.s5-quote{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(15px,1.95cqw,41px);line-height:1.4;
+  color:var(--gold-hi);text-shadow:0 2px 40px rgba(0,0,0,.8);
+}
+.s5-quote .by{
+  display:block;margin-top:.8cqh;
+  font-family:var(--display);font-style:normal;
+  font-size:clamp(12px,.85cqw,18px);letter-spacing:.38em;text-transform:uppercase;
+  color:rgba(233,220,194,.68);
+}
+
+/* ============================================================
+   SLIDE 6 — O MANIFESTO
+   ============================================================ */
+.s6{background:linear-gradient(155deg,#0b0e07 0%, var(--green) 62%, #131809 100%)}
+.s6 .book-bg{
+  position:absolute;inset:0;opacity:.10;
+  background:url(assets/img/s6-livro.jpg) center 30%/cover;
+  filter:grayscale(.4) blur(1px);
+}
+.s6-inner{
+  position:absolute;inset:0;z-index:3;
+  display:grid;grid-template-columns:58% 42%;
+  padding:6cqh 0 5cqh 0;
+}
+.s6-manifesto{
+  padding:0 3cqw 0 var(--gutter);
+  display:flex;flex-direction:column;gap:2cqh;
+}
+.s6-list{display:flex;flex-direction:column;gap:1.4cqh;counter-reset:m}
+.s6-item{
+  position:relative;padding-left:4cqw;
+  opacity:0;transform:translateX(-1.6cqw);
+}
+.is-active .s6-item{animation:reveal 1s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d)*1s + .55s)}
+.s6-item::before{
+  counter-increment:m;content:counter(m,decimal-leading-zero);
+  position:absolute;left:0;top:.08em;
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(13px,1.4cqw,29px);color:var(--gold);letter-spacing:.06em;
+}
+.s6-item .t{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(13px,1.5cqw,31px);line-height:1.35;color:var(--bege);
+}
+.s6-item .d{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(11px,1.18cqw,24px);line-height:1.5;color:#b9ac8f;
+}
+.s6-item .ref{
+  display:inline-block;margin-top:.5cqh;
+  font-family:var(--display);font-size:clamp(12px,.72cqw,15px);
+  letter-spacing:.3em;text-transform:uppercase;color:rgba(201,162,75,.72);
+  border-bottom:1px solid rgba(201,162,75,.3);padding-bottom:.4cqh;
+}
+.s6-side{
+  position:relative;display:flex;flex-direction:column;
+  justify-content:flex-start;align-items:center;gap:1.8cqh;
+  padding:0 var(--gutter) 11cqh 2cqw;min-height:0;
+}
+.s6-filmstrip{width:100%;flex:1;display:flex;flex-direction:column;gap:1.6cqh;min-height:0}
+.s6-filmstrip .photo{width:100%;flex:1;min-height:0}
+.is-active .s6-filmstrip .photo{animation:card-settle 1.3s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d)*1s + .7s)}
+.s6-disclaimer{
+  width:100%;
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(12px,.92cqw,19px);line-height:1.55;
+  color:#97896c;text-wrap:pretty;
+}
+.s6-final{
+  position:absolute;inset:0;z-index:8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3cqh;text-align:center;
+  padding:8cqh var(--gutter);
+  background:
+    radial-gradient(90% 90% at 50% 55%, rgba(8,10,5,.92) 30%, rgba(8,10,5,.82) 100%);
+  opacity:0;visibility:hidden;
+  transition:opacity 1.2s ease, visibility 0s linear 1.2s;
+}
+.s6.show-final .s6-final{opacity:1;visibility:visible;transition-delay:.1s,0s}
+.s6-final .orn{display:flex;align-items:center;gap:1.6cqw;color:var(--gold)}
+.s6-final .orn::before,.s6-final .orn::after{content:"";width:7cqw;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.s6-final .orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.s6-final .orn span{font-family:var(--display);font-size:clamp(12px,.85cqw,18px);letter-spacing:.5em;text-transform:uppercase}
+.s6-final .fq{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(20px,3.3cqw,70px);line-height:1.32;
+  color:var(--bege);text-wrap:balance;
+  text-shadow:0 3cqh 7cqh rgba(0,0,0,.6);
+  max-width:82%;
+}
+.s6-final .fq .em{color:var(--gold-hi)}
+.s6-final .attrib{
+  font-family:var(--display);font-size:clamp(12px,.9cqw,19px);
+  letter-spacing:.42em;text-transform:uppercase;color:rgba(201,162,75,.8);
+}
+.s6 .s6-inner{transition:opacity 1s ease, transform 1.2s cubic-bezier(.22,1,.36,1)}
+.s6.show-final .s6-inner{opacity:.06;transform:scale(.985);pointer-events:none}
+
+/* avanço do manifesto para o final (toque/clique) */
+.s6-hint{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:3.5cqh;z-index:9;
+  font-family:var(--display);font-size:clamp(12px,.78cqw,16px);
+  letter-spacing:.34em;text-transform:uppercase;color:rgba(201,162,75,.65);
+  border:1px solid rgba(201,162,75,.3);border-radius:99px;
+  padding:1cqh 1.6cqw;cursor:pointer;background:rgba(10,12,8,.4);
+  transition:all .4s ease;
+}
+.s6-hint:hover{color:var(--gold-hi);border-color:var(--gold);background:rgba(201,162,75,.12)}
+.s6.show-final .s6-hint{opacity:0;visibility:hidden}
+
+/* chuva (caso ETEC — dias de chuva) */
+.s6-bg{position:absolute;inset:0;overflow:hidden}
+.s6-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.32;filter:grayscale(.22) contrast(1.05)}
+.s6-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg, rgba(11,14,7,.93) 0%, rgba(28,36,22,.80) 62%, rgba(19,24,9,.95) 100%)}
+.rain{position:absolute;inset:-30% -10%;z-index:2;pointer-events:none;opacity:.15;
+  background-image:repeating-linear-gradient(105deg, transparent 0 14px, rgba(226,236,242,.55) 14px 15px, transparent 15px 32px);
+  background-size:100% 320px;animation:rainfall 1.15s linear infinite}
+.rain-2{opacity:.09;animation-duration:.78s;background-size:100% 220px;transform:translateX(1.5cqw)}
+@keyframes rainfall{from{background-position:0 -320px}to{background-position:-24px 0}}
+.slide-title.sm{font-size:clamp(19px,3.1cqw,66px)}
+.s6-final .group{margin-top:1.6cqh;color:var(--bege-dim);letter-spacing:.34em}
+.s6-final .group b{color:var(--gold-hi);font-weight:600}
+
+/* ============================================================
+   HUD — navegação, progresso, notas
+   ============================================================ */
+.hud{
+  position:fixed;z-index:60;left:0;right:0;bottom:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(10px,1.6vh,18px) clamp(12px,2vw,28px);
+  padding-bottom:calc(clamp(10px,1.6vh,18px) + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, rgba(2,3,2,.82), transparent);
+  opacity:0;transform:translateY(6px);
+  transition:opacity .5s ease, transform .5s ease;
+  pointer-events:none;
+}
+body.hud-on .hud,body:hover .hud{opacity:1;transform:none;pointer-events:auto}
+.hud-left,.hud-right{display:flex;align-items:center;gap:clamp(8px,1vw,16px)}
+.counter{
+  font-family:var(--display);font-size:clamp(11px,1.05vw,19px);
+  letter-spacing:.32em;color:var(--gold);
+}
+.counter .of{color:rgba(233,220,194,.5);letter-spacing:.22em}
+.progress{
+  position:fixed;left:0;top:0;height:3px;width:100%;z-index:61;
+  background:rgba(201,162,75,.12);
+}
+.progress .bar{
+  height:100%;width:calc(var(--p, 1) / 6 * 100%);
+  background:linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-hi));
+  transition:width .9s cubic-bezier(.22,1,.36,1);
+}
+.btn{
+  appearance:none;cursor:pointer;
+  font-family:var(--display);font-size:clamp(10px,.9vw,17px);
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--bege);background:rgba(233,220,194,.07);
+  border:1px solid rgba(233,220,194,.22);border-radius:99px;
+  min-height:44px;min-width:44px;
+  padding:0 clamp(14px,1.4vw,24px);
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  transition:all .35s ease;
+}
+.btn:hover{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.btn:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.btn.icon{padding:0;width:44px}
+.btn[aria-pressed="true"]{background:rgba(201,162,75,.25);border-color:var(--gold);color:var(--gold-hi)}
+
+/* painel de notas do apresentador */
+.notes{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(5,6,3,.94);
+  backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transition:opacity .5s ease, visibility 0s linear .5s;
+  overflow:hidden;
+}
+body.notes-open .notes{opacity:1;visibility:visible;transition-delay:0s,0s}
+.notes-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:clamp(14px,3vh,30px) clamp(16px,4vw,52px);
+  border-bottom:1px solid rgba(201,162,75,.22);
+  flex-wrap:wrap;
+}
+.notes-head h3{
+  font-family:var(--display);font-size:clamp(15px,2vw,28px);
+  letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+}
+.notes-body{
+  overflow-y:auto;flex:1;
+  padding:clamp(16px,3.4vh,36px) clamp(16px,4vw,52px) calc(clamp(16px,3.4vh,36px) + env(safe-area-inset-bottom));
+  scroll-behavior:smooth;
+}
+.notes-body section{margin-bottom:clamp(22px,4.4vh,48px);max-width:92ch}
+.notes-body h4{
+  font-family:var(--display);font-size:clamp(13px,1.6vw,22px);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi);
+  margin-bottom:.9em;display:flex;gap:.9em;align-items:baseline;
+}
+.notes-body h4 .n{
+  color:var(--gold);font-size:.85em;letter-spacing:.12em;
+}
+.notes-body p{
+  font-family:var(--serif);font-size:clamp(14px,1.35vw,20px);
+  line-height:1.72;color:#d6c9ac;margin-bottom:.85em;text-wrap:pretty;
+}
+.notes-body .credits{
+  border-left:2px solid rgba(201,162,75,.4);padding-left:1.4em;
+  font-style:italic;color:#a99b7d;font-size:clamp(12px,1.15vw,17px);
+}
+.notes-body .credits b{font-style:normal;color:var(--bege-dim);font-weight:600}
+
+/* dica de navegação inicial */
+.hint{
+  position:fixed;z-index:70;left:50%;bottom:clamp(58px,10vh,96px);
+  transform:translateX(-50%);
+  font-family:var(--display);font-size:clamp(12px,.85vw,15px);
+  letter-spacing:.36em;text-transform:uppercase;color:rgba(233,220,194,.62);
+  background:rgba(5,6,3,.55);border:1px solid rgba(233,220,194,.14);
+  padding:.9em 1.8em;border-radius:99px;white-space:nowrap;
+  animation:hint-fade 9s ease both 2.5s;pointer-events:none;
+}
+@keyframes hint-fade{0%{opacity:0;transform:translate(-50%,8px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+/* ============================================================
+   RESPONSIVO — modo retrato/compacto: deck empilhado e legível
+   ============================================================ */
+@media (max-width:767px), (orientation:portrait) and (max-width:1024px){
+  .deck{display:block;background:#050604}
+  .stage{width:100%;aspect-ratio:auto;overflow:visible;container-type:inline-size}
+  .slide{
+    position:relative;inset:auto;
+    opacity:1 !important;visibility:visible !important;transform:none !important;
+    min-height:100dvh;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:calc(clamp(20px,6vh,64px) + env(safe-area-inset-top)) clamp(18px,5vw,40px) calc(clamp(64px,12vh,110px) + env(safe-area-inset-bottom));
+    scroll-snap-align:start;
+  }
+  .deck{scroll-snap-type:y proximity}
+  [data-reveal],.s2-pt,.s6-item,.title-words .w > span,.s4-kinetic .line > span{
+    opacity:1 !important;transform:none !important;filter:none !important;animation:none !important;
+  }
+  .fly-page{display:none}
+  .grain{display:none}
+  .letterbox{display:none}
+  /* slide 1 */
+  .s1{padding-top:38vh}
+  .s1 .bg{position:absolute;inset:0}
+  .s1-inner{position:relative;inset:auto;padding:0;gap:18px}
+  h1.deck-title{font-size:clamp(28px,8.4vw,52px)}
+  .s1-sub{font-size:clamp(15px,4.4vw,24px)}
+  .s1-meta{font-size:clamp(12px,2.6vw,13px);letter-spacing:.3em;gap:12px}
+  /* slide 2 */
+  .s2 .paper-col{width:100%;clip-path:none;opacity:.96}
+  .s2-content{position:relative;inset:auto;grid-template-columns:1fr;gap:24px}
+  .s2-text{grid-column:1;padding:0}
+  .s2-year{font-size:clamp(42px,13vw,84px)}
+  .s2-pt{font-size:clamp(14px,3.9vw,19px);padding-left:34px}
+  .s2-collage{
+    grid-column:1;position:relative;height:56vw;min-height:230px;
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:none;
+  }
+  .s2-collage .photo{position:relative !important;inset:auto !important;width:auto !important;height:auto !important;transform:none !important;aspect-ratio:4/3}
+  .s2-note{display:none}
+  /* slide 3 */
+  .s3-grid{position:relative;inset:auto;grid-template-columns:1fr;gap:22px;padding:0}
+  .s3-photos{margin-left:0;height:58vw;min-height:230px}
+  .s3-main{position:absolute;width:72%;height:86%;left:0;top:0}
+  .s3-side{position:absolute;width:46%;height:52%;right:0;bottom:0}
+  .s3-copy{grid-column:1;padding:0;gap:18px}
+  .carpe-big{font-size:clamp(34px,10vw,64px)}
+  .carpe-sub{font-size:clamp(13px,3.8vw,19px)}
+  .carpe-quote .q{font-size:clamp(15px,4.3vw,22px)}
+  .s3-latin{display:none}
+  /* slide 4 */
+  .s4-scene .reveal-shot{position:absolute;width:100%;opacity:.3}
+  .s4-book{display:none}
+  .s4-graph{position:relative;left:auto;top:auto;width:100%;max-width:340px}
+  .s4-copy{position:relative;left:auto;bottom:auto;width:100%;gap:18px}
+  .s4-kinetic{font-size:clamp(15px,4.4vw,23px)}
+  .s4-strike{font-size:clamp(13px,3.7vw,19px)}
+  /* slide 5 */
+  .s5-inner{position:relative;inset:auto;padding:0;gap:22px}
+  .s5-copy{max-width:100%;gap:18px}
+  .s5-strip{flex-wrap:wrap;justify-content:flex-start}
+  .s5-strip .photo,.s5-strip .photo:nth-child(2){width:calc(50% - 6px);aspect-ratio:16/10}
+  .s5-quote{font-size:clamp(17px,5vw,26px)}
+  /* slide 6 */
+  .s6-inner{position:relative;inset:auto;grid-template-columns:1fr;gap:26px;padding:0}
+  .s6-manifesto{padding:0}
+  .s6-item{padding-left:42px}
+  .s6-item .t{font-size:clamp(15px,4.2vw,21px)}
+  .s6-item .d{font-size:clamp(12px,3.4vw,17px)}
+  .s6-side{padding:0}
+  .s6-filmstrip{flex-direction:row;flex:none;flex-wrap:wrap;gap:12px}
+  .s6-filmstrip .photo{flex:1 1 calc(33.333% - 8px);width:auto;min-width:min(140px,100%);aspect-ratio:16/11}
+  .s6-final{position:relative;inset:auto;opacity:1;visibility:visible;background:none;padding:26vh 0 0}
+  .s6.show-final .s6-inner{opacity:1;transform:none}
+  .s6-final .fq{font-size:clamp(21px,6.2vw,34px);max-width:100%}
+  .s6-hint{position:relative;left:auto;right:auto;bottom:auto;transform:none;align-self:center;margin-top:18px}
+  /* HUD mobile */
+  .hint{display:none}
+  .hud{position:fixed}
+  .counter{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.2s !important}
+  [data-reveal],.s2-pt,.s6-item{opacity:1 !important;transform:none !important;filter:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><div class="bar"></div></div>
+
+<main class="deck" id="deck">
+<div class="stage" id="stage">
+
+  <!-- ============ SLIDE 1 · ABERTURA ============ -->
+  <section class="slide s1" id="slide-1" aria-label="Slide 1: Abertura">
+    <div class="bg px" style="--p:.7"><img class="s1-ken" src="assets/img/s1-grupo.jpg" alt="John Keating e seus alunos nos campos da Academia Welton"></div>
+    <div class="grain"></div><div class="vignette"></div><div class="edge-gold"></div>
+    <div class="letterbox top"></div><div class="letterbox bot"></div>
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="s1-inner">
+      <div class="s1-meta" data-reveal="fade" style="--d:.2">
+        <span>Peter Weir</span><span class="dot"></span><span>1989</span><span class="dot"></span><span>Dead Poets Society</span>
+      </div>
+      <h1 class="deck-title title-frame">
+        <span class="title-words">
+          <span class="w"><span style="--wd:0">A</span></span>
+          <span class="w"><span style="--wd:.14">Sociedade</span></span>
+          <span class="w"><span style="--wd:.28">dos</span></span>
+          <span class="w"><span style="--wd:.42">Poetas</span></span>
+          <span class="w"><span style="--wd:.56">Mortos</span></span>
+        </span>
+      </h1>
+      <p class="s1-sub" data-reveal="rise" style="--d:1.2">Liberdade, poesia e pensamento independente.</p>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 2 · CONTEXTUALIZAÇÃO ============ -->
+  <section class="slide s2" id="slide-2" aria-label="Slide 2: Contextualização do filme">
+    <div class="paper-col"></div>
+    <div class="paper-fibers"></div>
+    <div class="grain"></div><div class="vignette"></div><div class="edge-gold"></div>
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="s2-content">
+      <div class="s2-text">
+        <div class="kicker" data-reveal="fade" style="--d:.1"><span class="num">II</span> Contexto</div>
+        <div class="s2-year" data-reveal="left" style="--d:.35">1959<small>Academia Welton</small></div>
+        <div class="s2-points">
+          <p class="s2-pt" style="--d:.6"><strong>Tradição, honra, disciplina, excelência.</strong> Os quatro pilares de um internato em Vermont onde cada futuro era decidido pelos adultos.</p>
+          <p class="s2-pt" style="--d:.78">A rotina é impecável — e sufocante. Os alunos aprendem a obedecer, não a pensar.</p>
+          <p class="s2-pt" style="--d:.96">A chegada de <strong>John Keating</strong>, ex-aluno e novo professor de inglês, rompe o silêncio das salas de aula.</p>
+          <p class="s2-pt" style="--d:1.14">Poesia e pensamento crítico transformam Neil, Todd e seus colegas — para sempre.</p>
+        </div>
+      </div>
+      <div class="s2-collage">
+        <div class="photo px" style="--p:1.1;--rot:-2deg;left:2cqw;top:3cqh;width:44%;height:43cqh;--d:.5">
+          <img src="assets/img/s2-salao.jpg" alt="Refeitório da Academia Welton durante a cerimônia de abertura">
+          <div class="ph-grad"></div><div class="ph-cap">Cerimônia de abertura</div>
+        </div>
+        <div class="photo px" style="--p:.8;--rot:1.6deg;right:3cqw;top:2cqh;width:38%;height:33cqh;--d:.7">
+          <img src="assets/img/s2-torre.jpg" alt="Torre do relógio da Academia Welton">
+          <div class="ph-grad"></div><div class="ph-cap">A torre da Welton</div>
+        </div>
+        <div class="photo px" style="--p:1.3;--rot:-1.2deg;left:8cqw;bottom:3cqh;width:42%;height:41cqh;--d:.9">
+          <img src="assets/img/s2-cerimonia.jpg" alt="Autoridades da Welton na cerimônia de abertura do ano letivo">
+          <div class="ph-grad"></div><div class="ph-cap">Autoridade e tradição</div>
+        </div>
+        <div class="photo px" style="--p:.95;--rot:2.4deg;right:2cqw;bottom:6cqh;width:37%;height:36cqh;--d:1.1">
+          <img src="assets/img/s2-latim.jpg" alt="Quadro negro com conjugações de verbos latinos em aula">
+          <div class="ph-grad"></div><div class="ph-cap">Latim, fórmulas, rotina</div>
+        </div>
+        <div class="tape" style="top:2.4cqh;left:21cqw;transform:rotate(-3deg)"></div>
+        <div class="tape" style="top:1cqh;right:19cqw;transform:rotate(2.4deg)"></div>
+      </div>
+    </div>
+    <div class="s2-note">Welton Academy · Vermont · 1959</div>
+  </section>
+
+  <!-- ============ SLIDE 3 · CARPE DIEM ============ -->
+  <section class="slide s3" id="slide-3" aria-label="Slide 3: Cena 1 — Carpe Diem">
+    <div class="s3-lay1"></div>
+    <div class="grain"></div><div class="vignette"></div><div class="edge-gold"></div>
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="s3-latin" data-reveal="fade" style="--d:.3">Carpe · Diem</div>
+    <div class="s3-grid">
+      <div class="s3-photos">
+        <div class="photo s3-main px" style="--p:1.15;--d:.35">
+          <img src="assets/img/s3-anuario.jpg" alt="Fotografia antiga de um antigo aluno da Welton no anuário, exibida por Keating">
+          <div class="ph-grad"></div>
+          <div class="ph-cap">Anuário antigo · turmas do passado</div>
+        </div>
+        <div class="photo s3-side px" style="--p:.85;--d:.6">
+          <img src="assets/img/s3-fotos.jpg" alt="Estudantes examinam as fotografias de antigos alunos">
+          <div class="ph-grad"></div>
+          <div class="ph-cap">Rostos que o tempo levou</div>
+        </div>
+        <div class="tape" style="top:-1cqh;left:22cqw;transform:rotate(-2.6deg)"></div>
+      </div>
+      <div class="s3-copy">
+        <div class="kicker" data-reveal="fade" style="--d:.2"><span class="num">III</span> Cena 01</div>
+        <h2 class="slide-title gold-text" data-reveal="zoom" style="--d:.45">Carpe Diem</h2>
+        <div class="carpe-sub" data-reveal="rise" style="--d:.7">Aproveitem o dia.</div>
+        <div class="carpe-quote" data-reveal="left" style="--d:.95">
+          <div class="q">Keating mostra aos alunos fotografias de antigos estudantes da Welton. Jovens como eles — hoje, apenas memória.</div>
+        </div>
+        <p class="body-text" data-reveal="rise" style="--d:1.15">
+          A cena é um espelho do tempo: o presente é breve, e só existe agora.
+          Viver com propósito é recusar a espera — <em>seize the day</em>, faça de sua vida algo extraordinário.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 4 · RASGANDO AS PÁGINAS ============ -->
+  <section class="slide s4" id="slide-4" aria-label="Slide 4: Cena 2 — Rasgando as páginas">
+    <div class="s4-scene">
+      <div class="reveal-shot px" style="--p:.7"><img src="assets/img/s4-cesto.jpg" alt="Páginas rasgadas do livro de poesia jogadas no cesto"></div>
+    </div>
+    <div class="grain"></div><div class="vignette"></div><div class="edge-gold"></div>
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="s4-graph" data-reveal="fade" style="--d:.4">
+      <svg viewBox="0 0 220 150" fill="none" aria-hidden="true">
+        <line class="axis" x1="20" y1="130" x2="210" y2="130" stroke="#c9a24b" stroke-width="1.6" stroke-dasharray="200"/>
+        <line class="axis" x1="20" y1="130" x2="20" y2="12" stroke="#c9a24b" stroke-width="1.6" stroke-dasharray="200"/>
+        <path class="curve" d="M28 122 C 80 110, 120 60, 150 34 S 195 14, 202 12" stroke="#ecd494" stroke-width="2" stroke-dasharray="200"/>
+        <text x="120" y="147" fill="#c9a24b" font-family="Cinzel,serif" font-size="9" letter-spacing="3" text-anchor="middle">IMPORTÂNCIA</text>
+        <text x="12" y="20" fill="#c9a24b" font-family="Cinzel,serif" font-size="9" letter-spacing="3" transform="rotate(-90 12 20)" text-anchor="end">PERFEIÇÃO</text>
+      </svg>
+    </div>
+    <div class="s4-book">
+      <div class="book-cover"></div>
+      <div class="fly-page" style="--d:.55;--tx:34cqw;--ty:-26cqh;--rz:34deg;--ry:62deg;--tz:200px"></div>
+      <div class="fly-page" style="--d:.85;--tx:-26cqw;--ty:-20cqh;--rz:-26deg;--ry:-52deg;--tz:160px"></div>
+      <div class="fly-page" style="--d:1.15;--tx:28cqw;--ty:22cqh;--rz:18deg;--ry:48deg;--tz:120px"></div>
+      <div class="fly-page" style="--d:1.45;--tx:-30cqw;--ty:-32cqh;--rz:-38deg;--ry:-66deg;--tz:220px"></div>
+      <div class="fly-page" style="--d:1.75;--tx:12cqw;--ty:-38cqh;--rz:24deg;--ry:38deg;--tz:260px"></div>
+    </div>
+    <div class="s4-copy">
+      <div class="kicker" data-reveal="fade" style="--d:.15"><span class="num">IV</span> Cena 02</div>
+      <h2 class="slide-title" data-reveal="left" style="--d:.4">Rasgando<br>as páginas</h2>
+      <div class="s4-kinetic">
+        <span class="line"><span style="--d:.2">A poesia</span></span>
+        <span class="line"><span style="--d:.32">não se mede</span></span>
+        <span class="line"><span style="--d:.44">em gráficos.</span></span>
+      </div>
+      <div class="s4-strike">“Que a introdução do sr. J. Evans Pritchard seja arrancada.”</div>
+      <p class="body-text" data-reveal="rise" style="--d:1.3">
+        Keating pede que rasguem a introdução do livro que reduzia a poesia a um gráfico de importância × perfeição.
+        É uma crítica à padronização do conhecimento — e um convite à liberdade intelectual, à criatividade e ao questionamento da autoridade.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 5 · SOBRE AS CARTEIRAS ============ -->
+  <section class="slide s5" id="slide-5" aria-label="Slide 5: Cena 3 — Sobre as carteiras">
+    <div class="bg px" style="--p:.65"><img class="s5-ken" src="assets/img/s5-sala.jpg" alt="Estudante se levanta sobre a carteira diante da turma"></div>
+    <div class="s5-glow"></div>
+    <div class="grain"></div><div class="vignette"></div><div class="edge-gold"></div>
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="s5-inner">
+      <div class="s5-copy">
+        <div class="kicker" data-reveal="fade" style="--d:.2"><span class="num">V</span> Cena 03</div>
+        <h2 class="slide-title" data-reveal="left" style="--d:.45">Sobre as carteiras</h2>
+        <div class="s5-quote" data-reveal="rise" style="--d:.8">
+          “O Capitão, meu Capitão!”
+          <span class="by">— a turma, de pé sobre as carteiras</span>
+        </div>
+        <p class="body-text" data-reveal="rise" style="--d:1.05">
+          No último encontro, os alunos sobem nas carteiras para despedir-se de Keating.
+          É coragem, gratidão e resistência à repressão: um gesto que defende, acima de tudo, a liberdade de pensar.
+        </p>
+      </div>
+      <div class="s5-strip">
+        <div class="photo" style="--d:.55"><img src="assets/img/s5-rosto1.jpg" alt="Estudante emocionado durante a despedida"><div class="ph-grad"></div></div>
+        <div class="photo" style="--d:.7"><img src="assets/img/s5-sapato.jpg" alt="Detalhe de sapato apoiado sobre a carteira"><div class="ph-grad"></div></div>
+        <div class="photo" style="--d:.85"><img src="assets/img/s5-keating-close.jpg" alt="John Keating emocionado diante da turma"><div class="ph-grad"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 6 · O MANIFESTO — CASO ETEC JOÃO BELARMINO ============ -->
+  <section class="slide s6" id="slide-6" aria-label="Slide 6: O Manifesto — o caso ETEC João Belarmino">
+    <div class="s6-bg"><img src="assets/img/s5-sala.jpg" alt="Sala de aula em dia de chuva"><div class="rain"></div><div class="rain rain-2"></div></div>
+    <div class="grain"></div><div class="vignette"></div><div class="edge-gold"></div>
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="s6-inner">
+      <div class="s6-manifesto">
+        <div class="kicker" data-reveal="fade" style="--d:.15"><span class="num">VI</span> O Manifesto</div>
+        <h2 class="slide-title sm" data-reveal="left" style="--d:.4">O caso<br>ETEC João Belarmino</h2>
+        <div class="carpe-sub" data-reveal="rise" style="--d:.55">Amparo · quando a chuva entra na escola.</div>
+        <div class="s6-list">
+          <div class="s6-item" style="--d:.6">
+            <div class="t">Quando chove, a água entra</div>
+            <div class="d">A água da chuva vaza nos corredores da escola.</div>
+            <span class="ref">Relato dos estudantes · ETEC João Belarmino</span>
+          </div>
+          <div class="s6-item" style="--d:.75">
+            <div class="t">O piso fica escorregadio</div>
+            <div class="d">Corredores molhados viram risco de queda para alunos e professores.</div>
+            <span class="ref">Relato dos estudantes · Amparo</span>
+          </div>
+          <div class="s6-item" style="--d:.9">
+            <div class="t">Segurança não é detalhe</div>
+            <div class="d">Um corredor escorregadio afeta a rotina e a segurança de quem estuda.</div>
+            <span class="ref">Educação de qualidade inclui o ambiente</span>
+          </div>
+          <div class="s6-item" style="--d:1.05">
+            <div class="t">Coragem para levantar a mão</div>
+            <div class="d">Como na turma do “Capitão”, pensar criticamente é também cobrar mudanças.</div>
+            <span class="ref">Cena 03 · Sobre as carteiras</span>
+          </div>
+          <div class="s6-item" style="--d:1.2">
+            <div class="t">A voz de quem pensa</div>
+            <div class="d">Um manifesto estudantil por corredores seguros — e pelo direito de dizer isso em voz alta.</div>
+            <span class="ref">O filme encontra a nossa realidade</span>
+          </div>
+        </div>
+      </div>
+      <div class="s6-side">
+        <div class="s6-filmstrip">
+          <div class="photo" style="--d:.8"><img src="assets/img/s2-salao.jpg" alt="Prédio escolar em dia de chuva"><div class="ph-grad"></div><div class="ph-cap">A escola</div></div>
+          <div class="photo" style="--d:.95"><img src="assets/img/s2-torre.jpg" alt="Torre da escola sob o céu carregado"><div class="ph-grad"></div><div class="ph-cap">O telhado sob a chuva</div></div>
+          <div class="photo" style="--d:1.1"><img src="assets/img/s1-aula.jpg" alt="Alunos em aula"><div class="ph-grad"></div><div class="ph-cap">A aula que não pode parar</div></div>
+        </div>
+        <p class="s6-disclaimer" data-reveal="fade" style="--d:1.3">
+          Os problemas citados — a água da chuva que vaza nos corredores e deixa o piso escorregadio — são um
+          relato do cotidiano da <b>ETEC João Belarmino</b>, em Amparo, apresentado pelo grupo como manifesto
+          estudantil por melhorias na infraestrutura. O espírito é o mesmo do filme: questionar, exigir e transformar.
+        </p>
+      </div>
+    </div>
+    <div class="s6-final">
+      <div class="orn"><span>Frase autoral</span></div>
+      <blockquote class="fq">
+        “Viver não é apenas seguir caminhos.<br>
+        <span class="em">É ter coragem para construir os próprios.</span>”
+      </blockquote>
+      <div class="attrib">A Sociedade dos Poetas Mortos · Peter Weir · 1989</div>
+      <div class="attrib group">Grupo: <b>Ygor</b> · <b>Yago</b> · <b>Jéssica</b> · <b>Vitor</b></div>
+    </div>
+    <button class="s6-hint" id="s6hint" type="button">Toque para a frase final</button>
+  </section>
+
+</div><!-- /stage -->
+</main><!-- /deck -->
+
+<canvas id="dust-global" class="dust" style="position:fixed;inset:0;pointer-events:none;z-index:40" aria-hidden="true"></canvas>
+
+<!-- ===== HUD ===== -->
+<nav class="hud" aria-label="Navegação da apresentação">
+  <div class="hud-left">
+    <button class="btn icon" id="prevBtn" type="button" aria-label="Slide anterior">←</button>
+    <button class="btn icon" id="nextBtn" type="button" aria-label="Próximo slide">→</button>
+    <div class="counter"><span id="cur">I</span> <span class="of">/ VI</span></div>
+  </div>
+  <div class="hud-right">
+    <a class="btn" href="A-Sociedade-dos-Poetas-Mortos.pptx" download>Baixar .pptx</a>
+    <button class="btn" id="notesBtn" type="button" aria-pressed="false">Notas</button>
+    <button class="btn icon" id="fsBtn" type="button" aria-label="Tela cheia">⛶</button>
+  </div>
+</nav>
+
+<div class="hint">← → navegar &nbsp;·&nbsp; N notas &nbsp;·&nbsp; F tela cheia</div>
+
+<!-- ===== NOTAS DO APRESENTADOR ===== -->
+<aside class="notes" id="notes" aria-label="Notas do apresentador">
+  <div class="notes-head">
+    <h3>Notas do apresentador</h3>
+    <button class="btn" id="closeNotes" type="button">Fechar (Esc)</button>
+  </div>
+  <div class="notes-body">
+
+    <section id="n1">
+      <h4><span class="n">I</span> Abertura cinematográfica</h4>
+      <p><b>Como conduzir:</b> comece em silêncio, deixe o título surgir e respire antes de falar. A cena ao fundo mostra o professor John Keating com seus alunos nos campos da Welton — o primeiro contato deles com uma ideia nova: poesia como liberdade.</p>
+      <p>Apresente o filme: <b>“A Sociedade dos Poetas Mortos”</b> (<i>Dead Poets Society</i>), dirigido por <b>Peter Weir</b>, lançado em <b>1989</b>, com roteiro de Tom Schulman (vencedor do Oscar de Melhor Roteiro Original em 1990) e <b>Robin Williams</b> no papel do professor John Keating.</p>
+      <p>Diga ao público que a apresentação percorrerá três cenas decisivas e terminará com uma leitura da mensagem central do filme — uma frase autoral desta apresentação, não uma frase do filme.</p>
+      <p class="credits"><b>Créditos da imagem:</b> still do filme <i>Dead Poets Society</i> (1989, Touchstone Pictures). Fonte dos frames: Movie Screencaps (movie-screencaps.com). Uso educacional com atribuição.</p>
+    </section>
+
+    <section id="n2">
+      <h4><span class="n">II</span> Contextualização do filme</h4>
+      <p><b>Como conduzir:</b> use esta cena para contrastar ordem e liberdade. As fotos mostram a cerimônia de abertura, o refeitório, a torre da escola e o quadro de latim — a rotina impecável da Academia Welton.</p>
+      <p>A história se passa em <b>1959</b>, na <b>Academia Welton</b>, um internato prestigioso de Vermont (EUA). A instituição é marcada pela <b>tradição, disciplina e autoridade</b>; seus quatro pilares são “Tradição, Honra, Disciplina, Excelência”. Os pais projetam nos filhos futuros de sucesso — medicina, direito, negócios.</p>
+      <p>A chegada do professor <b>John Keating</b>, ex-aluno da Welton que estudou poesia e retorna para lecionar inglês, quebra essa rotina. Ele pede que chamem de “O Capitão” e ensina de modo inesperado: sai da sala, sopra folhas de poesia no lixo, suba na carteira para ver o mundo de outro lugar.</p>
+      <p>A partir dele, alunos como <b>Neil Perry</b> (Robert Sean Leonard), <b>Todd Anderson</b> (Ethan Hawke), <b>Knox Overstreet</b> (Josh Charles) e <b>Charlie Dalton</b> (Gale Hansen) descobrem o pensamento crítico — e passam a questionar a autoridade dos pais e da escola.</p>
+      <p class="credits"><b>Créditos das imagens:</b> stills do filme <i>Dead Poets Society</i> (1989, Touchstone Pictures) via Movie Screencaps. <b>Fontes das informações:</b> ficha técnica do filme (IMDb / Touchstone Pictures); roteiro de Tom Schulman (Oscar 1990, Melhor Roteiro Original).</p>
+    </section>
+
+    <section id="n3">
+      <h4><span class="n">III</span> Cena 01 · Carpe Diem</h4>
+      <p><b>Como conduzir:</b> abaixe a voz. “Carpe Diem” é a expressão latina para “aproveite o dia” — e é o coração do filme.</p>
+      <p>Na cena, Keating reúne os alunos em torno de <b>fotografias de antigos estudantes</b> da Welton, hoje falecidos. “Eles não eram muito diferentes de vocês”, sugere — mesma idade, mesmos sonhos, a sensação de invencibilidade. Hoje, são apenas rostos em retratos antigos. “Carpe diem. Aproveitem o dia, rapazes. Façam de suas vidas algo extraordinário.”</p>
+      <p>Três ideias para destacar: (1) <b>o presente é breve</b> — o tempo passa para todos; (2) <b>viver com propósito</b> — não adiar o que dá sentido à vida; (3) <b>o espelho</b> — ver os antigos alunos é ver-se no futuro, e escolher viver de forma diferente agora.</p>
+      <p>A expressão “Carpe Diem” vem do poeta latino <b>Horácio</b> (<i>Odes</i>, Livro I) e foi imortalizada na cultura moderna justamente por cenas como esta.</p>
+      <p class="credits"><b>Créditos das imagens:</b> stills da sequência das fotografias em <i>Dead Poets Society</i> (1989) via Movie Screencaps; fotografia antiga do anuário da Welton — frame do próprio filme. <b>Fonte da expressão latina:</b> Horácio, <i>Odes</i> I, 11.</p>
+    </section>
+
+    <section id="n4">
+      <h4><span class="n">IV</span> Cena 02 · Rasgando as páginas</h4>
+      <p><b>Como conduzir:</b> esta é a cena mais radical do filme. A introdução do livro-texto <i>Understanding Poetry</i>, de “J. Evans Pritchard”, propunha <b>medir a qualidade de um poema por um gráfico</b> (importância × perfeição). Keating chama a proposta de “excremento” e pede que a turma rasgue as páginas.</p>
+      <p>Gestos que valem mais que discursos: os alunos hesitam, depois rasgam em pedaços — e jogam os fragmentos no cesto. A cena encena uma ideia poderosa: <b>o conhecimento não se submete a fórmulas rígidas</b>. Tentar reduzir a arte a um algoritmo é matar justamente o que nela importa — a emoção, a leitura pessoal, o espanto.</p>
+      <p>Relacione a cena com o tema do trabalho: <b>liberdade intelectual</b> (pensar sem manual), <b>criatividade</b> (a arte vive de intuição, não de métrica) e <b>questionamento da autoridade</b> (nem todo livro ou professor merece obediência — inclusive, ironicamente, o próprio Keating).</p>
+      <p class="credits"><b>Créditos das imagens:</b> stills da sequência da aula (o gráfico no quadro, mãos rasgando a página, o cesto de papéis) em <i>Dead Poets Society</i> (1989) via Movie Screencaps. <b>Fonte da citação:</b> roteiro do filme, de Tom Schulman (tradução livre para o português nesta apresentação).</p>
+    </section>
+
+    <section id="n5">
+      <h4><span class="n">V</span> Cena 03 · Sobre as carteiras</h4>
+      <p><b>Como conduzir:</b> fale devagar. É a cena final do filme — e uma das mais emocionantes do cinema.</p>
+      <p>Depois da tragédia que tira Neil Perry da história e força a saída de Keating, o diretor Nolan assume a aula de inglês. Quando Keating entra para buscar seus pertences, <b>Todd Anderson se levanta sobre a carteira</b> — e outros alunos seguem, um a um: “O Capitão, meu Capitão!”, em referência ao poema de Walt Whitman sobre Abraham Lincoln. Nolan tenta impedi-los, mas o gesto já aconteceu.</p>
+      <p>O que o gesto significa: <b>coragem</b> (desafiar a autoridade diante da repressão), <b>gratidão</b> (reconhecer quem os ensinou a pensar), <b>resistência</b> (manter a dignidade quando tudo manda calar) e <b>defesa da liberdade de pensamento</b> — a ideia que Keating semeou em cada aula.</p>
+      <p class="credits"><b>Créditos das imagens:</b> stills da cena final de <i>Dead Poets Society</i> (1989) via Movie Screencaps. <b>Referência literária citada no filme:</b> Walt Whitman, “O Captain! My Captain!”, do poema escrito em memória de Abraham Lincoln.</p>
+    </section>
+
+    <section id="n6">
+      <h4><span class="n">VI</span> O Manifesto · O caso ETEC João Belarmino</h4>
+      <p><b>Como conduzir:</b> este é o “caso a parte” da apresentação — o manifesto não fala só do filme: fala da nossa escola. Diga que o grupo resolveu trazer uma realidade concreta da <b>ETEC João Belarmino, em Amparo</b>: nos dias de chuva, a água vaza <b>somente nos corredores</b> — e o piso fica <b>escorregadio</b>, com risco de queda para alunos e professores.</p>
+      <p>Relacione com o filme sem perder o fio: a turma que aprendeu a pensar com Keating não se cala diante do que precisa mudar. Da mesma forma, denunciar os corredores molhados é um exercício de cidadania — é coragem para levantar a mão, é a voz de quem pensa.</p>
+      <p>Apresente os cinco pontos do manifesto: <b>(1)</b> quando chove, a água entra nos corredores; <b>(2)</b> o piso fica escorregadio e vira risco de queda; <b>(3)</b> segurança não é detalhe — corredor escorregadio afeta a rotina de quem estuda; <b>(4)</b> coragem para cobrar mudanças (conecte à Cena 03 — sobre as carteiras); <b>(5)</b> a voz de quem pensa: um manifesto estudantil por corredores seguros.</p>
+      <p>Finalize com a frase autoral desta apresentação: <b>“Viver não é apenas seguir caminhos. É ter coragem para construir os próprios.”</b> Depois, apresente o grupo: <b>Ygor, Yago, Jéssica e Vitor</b>.</p>
+      <p class="credits"><b>Créditos gerais:</b> imagens — stills de <i>Dead Poets Society</i> (1989, Touchstone Pictures; dir. Peter Weir), obtidos no acervo Movie Screencaps (movie-screencaps.com), usados para fins educacionais com atribuição. <b>Informações sobre a escola:</b> relato dos próprios estudantes (grupo apresentador) sobre as condições de infraestrutura da ETEC João Belarmino, em Amparo. Referências literárias citadas no filme: Walt Whitman, “O Captain! My Captain!”; Horácio, <i>Odes</i> I, 11 (“Carpe Diem”). A frase de fechamento é autoral desta apresentação e não integra o filme.</p>
+    </section>
+
+  </div>
+</aside>
+
+<script>
+/* ============================================================
+   MOTOR DO DECK — navegação, paralaxe, partículas, notas
+   ============================================================ */
+(() => {
+  const deck = document.getElementById('deck');
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const curEl = document.getElementById('cur');
+  const roman = ['I','II','III','IV','V','VI'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCompact = () => matchMedia('(max-width:767px), (orientation:portrait) and (max-width:1024px)').matches;
+  let cur = 0;
+
+  /* ---- ativação de slide ---- */
+  function paint() {
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === cur);
+      s.classList.toggle('is-leaving', i !== cur && s.classList.contains('was-active'));
+      if (i === cur) s.classList.add('was-active');
+    });
+    document.body.style.setProperty('--p', cur + 1);
+    document.querySelector('.progress .bar').style.setProperty('--p', cur + 1);
+    curEl.textContent = roman[cur];
+  }
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === cur) return;
+    cur = n; paint();
+    if (isCompact()) slides[cur].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  paint();
+
+  /* ---- teclado ---- */
+  addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('notes-open')) {
+      if (e.key === 'Escape') toggleNotes(false);
+      return;
+    }
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': e.preventDefault(); go(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': e.preventDefault(); go(cur - 1); break;
+      case 'Home': go(0); break;
+      case 'End': go(slides.length - 1); break;
+      case 'n': case 'N': toggleNotes(true); break;
+      case 'f': case 'F': toggleFS(); break;
+    }
+  });
+
+  /* ---- botões ---- */
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (cur === 5 && !slides[5].classList.contains('show-final')) { slides[5].classList.add('show-final'); return; }
+    go(cur + 1);
+  });
+  document.getElementById('prevBtn').addEventListener('click', () => go(cur - 1));
+  document.getElementById('s6hint').addEventListener('click', () => slides[5].classList.add('show-final'));
+
+  /* clique na metade direita avança (exceto em links/botões) */
+  stage.addEventListener('click', (e) => {
+    if (e.target.closest('button, a')) return;
+    if (cur === 5 && !slides[5].classList.contains('show-final')) { slides[5].classList.add('show-final'); return; }
+    go(cur + 1);
+  });
+
+  /* ---- roda do mouse ---- */
+  let wheelLock = 0;
+  addEventListener('wheel', (e) => {
+    if (document.body.classList.contains('notes-open') || isCompact()) return;
+    const now = Date.now();
+    if (now - wheelLock < 900 || Math.abs(e.deltaY) < 12) return;
+    wheelLock = now;
+    go(cur + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* ---- toque (swipe) só em modo compacto-voltado-para-cima ---- */
+  let ty = null;
+  addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (ty === null || isCompact()) { ty = null; return; }
+    const dy = ty - e.changedTouches[0].clientY;
+    if (Math.abs(dy) > 60) go(cur + (dy > 0 ? 1 : -1));
+    ty = null;
+  }, { passive: true });
+
+  /* ---- paralaxe (mouse) ---- */
+  if (!reduced) {
+    let raf = null, mx = 0, my = 0;
+    stage.addEventListener('mousemove', (e) => {
+      const r = stage.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - .5) * 2;
+      my = ((e.clientY - r.top) / r.height - .5) * 2;
+      if (!raf) raf = requestAnimationFrame(() => {
+        slides.forEach(s => { s.style.setProperty('--mx', mx.toFixed(3)); s.style.setProperty('--my', my.toFixed(3)); });
+        raf = null;
+      });
+    });
+  }
+
+  /* ---- notas ---- */
+  const notesBtn = document.getElementById('notesBtn');
+  function toggleNotes(open) {
+    document.body.classList.toggle('notes-open', open);
+    notesBtn.setAttribute('aria-pressed', String(open));
+    if (open) document.getElementById('n' + (cur + 1))?.scrollIntoView({ block: 'start' });
+  }
+  notesBtn.addEventListener('click', () => toggleNotes(!document.body.classList.contains('notes-open')));
+  document.getElementById('closeNotes').addEventListener('click', () => toggleNotes(false));
+
+  /* ---- tela cheia ---- */
+  function toggleFS() {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else document.documentElement.requestFullscreen?.();
+  }
+  document.getElementById('fsBtn').addEventListener('click', toggleFS);
+
+  /* ---- partículas de poeira dourada ---- */
+  function dust(canvas, count) {
+    if (reduced) return;
+    const ctx = canvas.getContext('2d');
+    let w, h, parts = [];
+    function size() {
+      const r = canvas.getBoundingClientRect();
+      w = canvas.width = Math.max(1, r.width * devicePixelRatio);
+      h = canvas.height = Math.max(1, r.height * devicePixelRatio);
+    }
+    function spawn() {
+      parts = Array.from({ length: count }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: (Math.random() * 1.9 + .5) * devicePixelRatio,
+        vx: (Math.random() - .5) * .12 * devicePixelRatio,
+        vy: (-Math.random() * .16 - .03) * devicePixelRatio,
+        a: Math.random() * .5 + .12,
+        ph: Math.random() * Math.PI * 2
+      }));
+    }
+    size(); spawn();
+    let raf;
+    function frame(t) {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+        if (p.x < -8) p.x = w + 8; if (p.x > w + 8) p.x = -8;
+        const tw = .6 + .4 * Math.sin(t / 1400 + p.ph);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(226,196,132,${(p.a * tw).toFixed(3)})`;
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    addEventListener('resize', () => { size(); spawn(); });
+  }
+  dust(document.getElementById('dust-global'), 42);
+  document.querySelectorAll('.slide .dust').forEach(c => dust(c, 14));
+
+  /* ---- modo compacto: slide atual conforme scroll ---- */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!isCompact()) return;
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          cur = slides.indexOf(en.target);
+          paint();
+        }
+      });
+    }, { threshold: .55 });
+    slides.forEach(s => io.observe(s));
+  }
+})();
+</script>
+</body>
+</html>
